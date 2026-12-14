@@ -8,8 +8,7 @@ A minimal Rust/Leptos Wake-on-LAN dashboard for machines on the same local netwo
 docker compose up --build -d
 ```
 
-The app listens on host port `3000`. Host networking is required so broadcast
-Wake-on-LAN packets can reach the physical LAN. The PC registry is stored in `/data/pcs.json`
+The app listens on port `3000`. The PC registry is stored in `/data/pcs.json`
 inside the persistent `wol-data` volume, so redeploys preserve configured machines.
 
 The host running the container must be able to reach the target LAN and send
