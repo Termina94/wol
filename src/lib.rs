@@ -352,25 +352,20 @@ mod server {
         socket
             .set_broadcast(true)
             .map_err(|error| error.to_string())?;
+        if socket.send_to(&packet, format!("{ip}:9")).is_ok() {
+            return Ok(());
+        }
+
         let broadcast = match ip.parse::<IpAddr>().map_err(|error| error.to_string())? {
             IpAddr::V4(address) => {
                 let octets = address.octets();
-                Some(SocketAddr::from((
-                    [octets[0], octets[1], octets[2], 255],
-                    9,
-                )))
+                SocketAddr::from(([octets[0], octets[1], octets[2], 255], 9))
             }
-            IpAddr::V6(_) => None,
+            IpAddr::V6(_) => return Err("Direct WOL delivery failed".into()),
         };
 
-        if let Some(broadcast) = broadcast {
-            if socket.send_to(&packet, broadcast).is_ok() {
-                return Ok(());
-            }
-        }
-
         socket
-            .send_to(&packet, format!("{ip}:9"))
+            .send_to(&packet, broadcast)
             .map(|_| ())
             .map_err(|error| error.to_string())
     }

@@ -30,7 +30,7 @@ Open <http://localhost:3000>. Local configuration is stored in `data/pcs.json`.
 Use **Manage PCs** to add targets with:
 
 - Display name
-- IPv4 or IPv6 address
+- Static IPv4 or IPv6 address
 - MAC address
 
 The repository starts with an empty registry. The placeholder values in the form
