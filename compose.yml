@@ -1,0 +1,11 @@
+services:
+  wol:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - wol-data:/data
+    restart: unless-stopped
+
+volumes:
+  wol-data:

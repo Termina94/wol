@@ -1,0 +1,4 @@
+/target/
+/site/
+.DS_Store
+*.tmp

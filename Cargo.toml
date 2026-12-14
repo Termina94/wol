@@ -1,0 +1,47 @@
+[package]
+name = "wol"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+leptos = "0.5"
+serde = { version = "1", features = ["derive"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+axum = "=0.6.20"
+leptos_axum = { version = "0.5", optional = true }
+serde_json = "1"
+tokio = { version = "=1.32.0", features = ["macros", "rt-multi-thread", "net", "sync"] }
+tokio-util = "=0.7.8"
+tower-http = { version = "=0.3.5", features = ["fs"] }
+tower = "=0.4.13"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2.130"
+
+[features]
+default = ["ssr"]
+ssr = ["dep:leptos_axum", "leptos/ssr"]
+hydrate = ["leptos/hydrate"]
+
+[package.metadata.leptos]
+output-name = "wol"
+site-root = "site"
+site-pkg-dir = "pkg"
+style-file = "style/main.css"
+assets-dir = "public"
+site-addr = "0.0.0.0:3000"
+reload-port = 3001
+browserquery = "defaults"
+watch-add = ["style", "public"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "z"
+panic = "abort"
