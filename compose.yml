@@ -1,8 +1,7 @@
 services:
   wol:
     build: .
-    ports:
-      - "3000:3000"
+    network_mode: host
     volumes:
       - wol-data:/data
     restart: unless-stopped
